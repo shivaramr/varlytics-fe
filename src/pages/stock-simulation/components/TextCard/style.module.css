@@ -1,0 +1,32 @@
+.textCardMain {
+  flex: 1;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    svg {
+        font-size: large;
+        color: #1e96d6;
+        cursor: pointer;
+    }
+  }
+
+  .value {
+    font-size: 2rem;
+    display: flex;
+    align-items: baseline;
+    /* gap: 0.5rem; */
+    margin-top: 0.5rem;
+    justify-content: end;
+    font-weight: bold;
+  }
+}

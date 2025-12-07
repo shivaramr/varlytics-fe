@@ -1,0 +1,30 @@
+If assuming returns are independent and identically distributed (i.i.d), you can scale 1-day VaR:
+
+VaRT ​= VaR1​× √T (Value At Risk x Root of T)
+
+
+So, if you have 1-day VaR = $100k:
+
+10-day VaR ≈ $100k × √10 ≈ $316k
+
+252-day VaR ≈ $100k × √252 ≈ $1.59M
+
+Our case, since we get 252 day VaR, divide by √10 to get 1 day VaR and do rest of the calculations
+
+---------------------------------------------------------------------------------------------------------------------
+
++------------------------------------------+
+|         📈 Portfolio VaR Calculator      |
++------------------------------------------+
+
+[ + Add Row ]     [ ⬆ Upload CSV ]     [ ⬇ Template CSV ]
+
++---------------------------------------------------------+
+| Symbol (Autocomplete) | Quantity (Number) | [❌] Remove |
+|------------------------|------------------|-------------|
+| [ AAPL            ⏷ ]  | [      10       ] |     ❌     |
+| [ TSLA            ⏷ ]  | [     5.5       ] |     ❌     |
++---------------------------------------------------------+
+
+            [ 🔍 Calculate VaR ]
+

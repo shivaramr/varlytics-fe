@@ -1,0 +1,33 @@
+.guageCardMain {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 0.75rem;
+
+  h3 {
+    margin: 0;
+  }
+
+  svg {
+    justify-self: center;
+  }
+
+  h2 {
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.rangeContainer {
+  display: flex;
+  justify-content: space-between;
+
+  span {
+    color: #9d9d9d;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+}

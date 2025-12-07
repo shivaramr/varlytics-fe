@@ -1,0 +1,13 @@
+.homeMain {
+  display: flex;
+
+  & > :nth-child(1) {
+    width: 75%;
+    /* background-color: red; */
+  }
+
+  & > :nth-child(2) {
+    width: 25%;
+    /* background-color: blue; */
+  }
+}
