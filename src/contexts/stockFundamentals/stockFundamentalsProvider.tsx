@@ -4,7 +4,6 @@ import { useStockFundamentals } from '@/api/stock';
 
 const getInitialState = (): StockFundamentalsState => {
   return {
-    showSideNav: true,
     searchValue: '',
     selectedQuery: '',
     stockData: null,
@@ -15,8 +14,6 @@ const getInitialState = (): StockFundamentalsState => {
 
 function stockFundamentalsReducer(state: StockFundamentalsState, action: StockFundamentalsActions): StockFundamentalsState {
   switch (action.type) {
-    case 'TOGGLE_SIDENAV':
-      return { ...state, showSideNav: !state.showSideNav };
     case 'SET_SEARCH_VALUE':
       return { ...state, searchValue: action.payload };
     case 'SET_SELECTED_QUERY':
