@@ -2,7 +2,6 @@ import { createContext, useContext } from 'react';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type StockFundamentalsState = {
-  showSideNav: boolean;
   searchValue: string;
   selectedQuery: string;
   stockData: any | null;
@@ -11,8 +10,6 @@ export type StockFundamentalsState = {
 };
 
 export type StockFundamentalsActions = 
-  | { type: 'TOGGLE_SIDENAV' }
-  | { type: 'LOGOUT' }
   | { type: 'SET_SEARCH_VALUE'; payload: string }
   | { type: 'SET_SELECTED_QUERY'; payload: string }
   | { type: 'SET_STOCK_DATA'; payload: any }

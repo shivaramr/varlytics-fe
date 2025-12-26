@@ -18,3 +18,11 @@ export interface StockFundamentals {
   priceToBook: number;
   earningsPerShare: number;
 }
+
+export type MacdResponse = {
+  symbol: string;
+  dates: string[];        // ISO date strings: YYYY-MM-DD
+  macd: number[];
+  signal: number[];
+  histogram: number[];
+};

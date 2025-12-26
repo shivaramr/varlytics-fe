@@ -8,6 +8,7 @@ const ProphetOverview = lazy(() => import("@/pages/prophet-overview"));
 const ProphetTrend = lazy(() => import("@/pages/prophet-trend"));
 const AllSimulations = lazy(() => import("@/pages/all-simulations"));
 const StockFundamentals = lazy(() => import("@/pages/stock-fundamentals"));
+const MACDScreen = lazy(() => import("@/pages/macd"));
 const PMSVaR = lazy(() => import("@/pages/pms-var"));
 const PMSAnalyzer = lazy(() => import("@/pages/pms-analyzer"));
 const Varlytics1 = lazy(() => import("@/pages/varlytics-1"));
@@ -29,6 +30,11 @@ export const appRoutes: AppRoute[] = [
   {
     path: "/stock-fundamentals",
     element: <StockFundamentals />,
+    isPrivate: true,
+  },
+    {
+    path: "/macd",
+    element: <MACDScreen />,
     isPrivate: true,
   },
   {

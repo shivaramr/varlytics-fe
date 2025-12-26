@@ -14,6 +14,7 @@ import AssignmentTurnedInIcon from "@mui/icons-material/AssignmentTurnedIn";
 import DomainVerificationIcon from "@mui/icons-material/DomainVerification";
 import CalculateIcon from "@mui/icons-material/Calculate";
 import AnalyticsIcon from '@mui/icons-material/Analytics';
+import MultilineChartIcon from '@mui/icons-material/MultilineChart';
 
 // Define the shape of a route
 export type sideNavRoute = {
@@ -40,6 +41,12 @@ export const sideNavRoutes: sideNavRoute[] = [
         path: "/stock-fundamentals",
         label: "Fundamentals",
         icon: DatasetLinkedIcon,
+        isPrivate: true,
+      },
+      {
+        path: "/macd",
+        label: "MACD",
+        icon: MultilineChartIcon,
         isPrivate: true,
       },
       {
