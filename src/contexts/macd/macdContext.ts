@@ -5,6 +5,7 @@ export type MACDState = {
   searchValue: string;
   selectedQuery: string;
   macdData: any | null;
+  processedData: any[] | null;
   isLoading: boolean;
   error: Error | null;
 };
