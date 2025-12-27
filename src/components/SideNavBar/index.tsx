@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
+import { Alert, AlertTitle } from "@mui/material";
 import { useCommon } from "@/hooks";
 import { sideNavRoutes } from "@/routes/SideNavRoutes";
 import styles from "./style.module.css";
@@ -51,23 +52,20 @@ const SideNavBar = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isMobile, state.showSideNav, dispatch]);
-  
+
   return (
     <>
       {/* Backdrop overlay for mobile */}
       {isMobile && state.showSideNav && (
-        <div
-          className={styles.backdrop}
-          onClick={() => dispatch({ type: "TOGGLE_SIDENAV" })}
-        />
+        <div className={styles.backdrop} onClick={() => dispatch({ type: "TOGGLE_SIDENAV" })} />
       )}
 
       {/* Sidebar */}
       <div
         ref={sidebarRef}
-        className={`${styles.mainSidebar} ${
-          state.showSideNav ? styles.open : styles.closed
-        } ${isMobile ? styles.mobile : styles.desktop}`}
+        className={`${styles.mainSidebar} ${state.showSideNav ? styles.open : styles.closed} ${
+          isMobile ? styles.mobile : styles.desktop
+        }`}
       >
         {sideNavRoutes.map((item) => {
           const hasSubItems = item.subItems && item.subItems.length > 0;
@@ -78,9 +76,7 @@ const SideNavBar = () => {
             return (
               <div key={item.label} className={styles.groupContainer}>
                 <div
-                  className={`${styles.groupHeader} ${
-                    isOpen ? styles.activeGroup : ""
-                  }`}
+                  className={`${styles.groupHeader} ${isOpen ? styles.activeGroup : ""}`}
                   onClick={() => toggleGroup(item.label)}
                 >
                   {item.icon ? <item.icon /> : null}
@@ -95,9 +91,7 @@ const SideNavBar = () => {
                         key={sub.path}
                         to={sub.path!}
                         className={({ isActive }) =>
-                          `${styles.navOption} ${styles.subOption} ${
-                            isActive ? styles.active : ""
-                          }`
+                          `${styles.navOption} ${styles.subOption} ${isActive ? styles.active : ""}`
                         }
                       >
                         {sub.icon ? <sub.icon /> : null}
@@ -114,15 +108,23 @@ const SideNavBar = () => {
             <NavLink
               key={item.path}
               to={item.path!}
-              className={({ isActive }) =>
-                `${styles.navOption} ${isActive ? styles.active : ""}`
-              }
+              className={({ isActive }) => `${styles.navOption} ${isActive ? styles.active : ""}`}
             >
               {item.icon ? <item.icon /> : null}
               {item.label}
             </NavLink>
           );
         })}
+
+        {/* DISCLAIMER */}
+        <div className={styles.disclaimer}>
+          <Alert severity="warning" variant="standard">
+            <AlertTitle>Disclaimer</AlertTitle>
+            Data, insights, and results are experimental and for reference only.
+            <br />
+            <strong>Not a financial advice.</strong>
+          </Alert>
+        </div>
       </div>
     </>
   );

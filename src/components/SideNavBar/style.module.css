@@ -1,4 +1,6 @@
 .mainSidebar {
+  display: flex;         
+  flex-direction: column; 
   flex: 1;
   background-color: #007bff;
   color: #fff;
@@ -66,10 +68,16 @@
   .subOption {
     padding-left: 1.5rem;
     font-size: 0.95rem;
-    
+
     svg {
       font-size: 1.2rem;
     }
+  }
+
+  .disclaimer {
+    margin-top: auto;
+    padding: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
 
