@@ -1,21 +1,21 @@
-// src/context/authProvider.tsx
-import { useReducer, useEffect, type ReactNode } from 'react';
-import { AuthContext, type AuthState, type AuthAction } from './authContext';
+import { useReducer, useEffect, type ReactNode } from "react";
+import { AuthContext, type AuthState, type AuthAction } from "./authContext";
 
-const localStorageKey = 'auth:isLoggedIn';
+const localStorageKey = "auth:isLoggedIn";
 
 const getInitialState = (): AuthState => {
-  const stored = localStorage.getItem(localStorageKey);
+  // const stored = localStorage.getItem(localStorageKey);
   return {
-    isLoggedIn: stored === 'true',
+    // isLoggedIn: stored === "true",
+    isLoggedIn: true, // For development purposes only
   };
 };
 
 function authReducer(state: AuthState, action: AuthAction): AuthState {
   switch (action.type) {
-    case 'LOGIN':
+    case "LOGIN":
       return { isLoggedIn: true };
-    case 'LOGOUT':
+    case "LOGOUT":
       return { isLoggedIn: false };
     default:
       return state;
@@ -29,9 +29,5 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem(localStorageKey, String(state.isLoggedIn));
   }, [state.isLoggedIn]);
 
-  return (
-    <AuthContext.Provider value={{ state, dispatch }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ state, dispatch }}>{children}</AuthContext.Provider>;
 };

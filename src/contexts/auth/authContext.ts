@@ -1,4 +1,3 @@
-// src/context/authContext.ts
 import { createContext, useContext } from 'react';
 
 export type AuthState = {

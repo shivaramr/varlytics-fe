@@ -1,16 +1,13 @@
-// src/App.tsx
-
 import { Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./contexts/auth/authProvider";
 import {
-  ProtectedRoute,
   PublicRoute,
+  ProtectedRoute,
   NavigateToCorrectRoute,
 } from "./routes/RouteGuards";
 import { appRoutes } from "./routes/routesConfig";
 import { ToastProvider } from "./hooks";
-
 import "./App.css";
 
 function App() {
